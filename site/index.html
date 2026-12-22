@@ -2,24 +2,143 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <script>
+      (function () {
+        var others = ["fr", "de", "es", "it", "ja"], base = new URL(".", location.href).href, chosen = null;
+        try { chosen = localStorage.getItem("versus-language"); } catch (error) {}
+        if (chosen === "en" || document.referrer.indexOf(base) === 0) return;
+        var wanted = (chosen ? [chosen] : navigator.languages || []).map(function (tag) { return tag.slice(0, 2); });
+        var first = wanted.filter(function (tag) { return tag === "en" || others.indexOf(tag) >= 0; })[0];
+        if (first && first !== "en") location.replace(base + first + "/" + location.search + location.hash);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Privacy and support information for Versus: Photo Compare.">
-    <title>Versus: Photo Compare</title>
-    <style>
-      body { color: #20242b; font: 17px/1.6 system-ui, sans-serif; margin: 3rem auto; max-width: 46rem; padding: 0 1.25rem; }
-      h1 { line-height: 1.2; }
-      a { color: #0758b7; }
-      nav { display: flex; gap: 1.25rem; margin-top: 2rem; }
-    </style>
+    <title>Versus: compare photos side by side on Mac</title>
+    <meta name="description" content="Versus shows up to six photos side by side on your Mac and zooms into the same detail on all of them, so you can keep the best one. $6.99 once, no subscription.">
+    <link rel="canonical" href="https://silvergrainforge.github.io/versus-support/">
+    <link rel="alternate" hreflang="en" href="https://silvergrainforge.github.io/versus-support/">
+    <link rel="alternate" hreflang="fr" href="https://silvergrainforge.github.io/versus-support/fr/">
+    <link rel="alternate" hreflang="de" href="https://silvergrainforge.github.io/versus-support/de/">
+    <link rel="alternate" hreflang="es" href="https://silvergrainforge.github.io/versus-support/es/">
+    <link rel="alternate" hreflang="it" href="https://silvergrainforge.github.io/versus-support/it/">
+    <link rel="alternate" hreflang="ja" href="https://silvergrainforge.github.io/versus-support/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://silvergrainforge.github.io/versus-support/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Versus">
+    <meta property="og:title" content="Versus: compare photos side by side on Mac">
+    <meta property="og:description" content="Versus shows up to six photos side by side on your Mac and zooms into the same detail on all of them, so you can keep the best one. $6.99 once, no subscription.">
+    <meta property="og:url" content="https://silvergrainforge.github.io/versus-support/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://silvergrainforge.github.io/versus-support/assets/img/en-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1a2145">
+    <link rel="icon" href="assets/img/icon-128.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+    <link rel="preload" href="assets/fonts/BarlowSemiCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/site.js" defer></script>
   </head>
   <body>
+    <header class="ink">
+      <div class="bar wrap">
+        <a class="brand" href="./"><img src="assets/img/icon-128.webp" width="44" height="44" alt="">Versus</a>
+        <details class="languages">
+          <summary><span class="sr-only">Language: </span>English</summary>
+          <ul>
+            <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
+            <li><a href="fr/" lang="fr" hreflang="fr">Français</a></li>
+            <li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
+            <li><a href="es/" lang="es" hreflang="es">Español</a></li>
+            <li><a href="it/" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="ja/" lang="ja" hreflang="ja">日本語</a></li>
+          </ul>
+        </details>
+      </div>
+    </header>
+
     <main>
-      <h1>Versus: Photo Compare</h1>
-      <p>Compare photos side by side on your Mac. Your selected photos stay on your device.</p>
-      <nav aria-label="Information">
-        <a href="privacy.html">Privacy policy</a>
-        <a href="support.html">Support</a>
-      </nav>
+      <section class="hero ink">
+        <div class="intro wrap">
+          <h1>Which one do you keep?</h1>
+          <div>
+            <p class="lead">Versus puts up to six photos side by side on your Mac. Zoom into one, and the others follow to the same detail.</p>
+            <p class="buy"><a class="badge" href="https://apps.apple.com/us/app/id6841582636?mt=12"><img src="assets/img/en-badge.svg" height="52" alt="Download on the Mac App Store"></a> <span>$6.99 once, no subscription. macOS 14 or later.</span></p>
+          </div>
+        </div>
+
+        <div class="demo" data-prompt="Star the one you would keep." data-picked="Picked. In the app, this makes a photo from your library a favorite." data-eyes="Zoom in on the eyes" data-whole="Show the whole photos">
+          <div class="stage" role="group" aria-label="Two photos that move and zoom together" aria-describedby="hint">
+            <div class="pane"><div class="photo"><img src="assets/img/fox-a-1400.webp" srcset="assets/img/fox-a-1400.webp 1400w, assets/img/fox-a-2800.webp 2800w" sizes="50vw" data-full="assets/img/fox-a" width="1400" height="933" alt="A red fox in the snow, looking at the camera with its eyes open" draggable="false" fetchpriority="high"></div></div>
+            <div class="pane"><div class="photo"><img src="assets/img/fox-b-1400.webp" srcset="assets/img/fox-b-1400.webp 1400w, assets/img/fox-b-2800.webp 2800w" sizes="50vw" data-full="assets/img/fox-b" width="1400" height="933" alt="The same fox 12 seconds later, with its eyes half-closed" draggable="false" fetchpriority="high"></div></div>
+          </div>
+          <div class="captions">
+            <p><b>Fox_2042.jpg</b> <span>12:43:01</span> <button class="star" type="button" aria-pressed="false" aria-label="Mark Fox_2042.jpg as best"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></p>
+            <p><b>Fox_2043.jpg</b> <span>12:43:13</span> <button class="star" type="button" aria-pressed="false" aria-label="Mark Fox_2043.jpg as best"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></p>
+          </div>
+          <div class="controls">
+            <p class="status" role="status">Star the one you would keep.</p>
+            <button class="jump" type="button">Zoom in on the eyes</button>
+            <label>Zoom <input type="range" min="0" max="100" value="0" step="1"></label>
+          </div>
+          <p class="hint"><span id="hint">Drag to move, pinch or double-click to zoom. Both photos follow.</span> This demo runs in your browser, with two photos. The app compares up to six, RAW files included.</p>
+        </div>
+      </section>
+
+      <section class="wrap split-head">
+        <h2>Six photos at a time, from Photos and from Finder</h2>
+        <p>Pick them in your Photos library, open them from Finder, or drag them into the window. JPEG, HEIF, PNG, TIFF, and the RAW files of most cameras compare side by side.</p>
+        <img class="window" src="assets/img/en-six-1300.webp" srcset="assets/img/en-six-1300.webp 1300w, assets/img/en-six-2600.webp 2600w" sizes="(min-width: 1340px) 1240px, 94vw" width="1300" height="702" alt="The Versus window with six photos of a fox in two rows" loading="lazy">
+      </section>
+
+      <section class="bleed">
+        <img src="assets/img/en-info.webp" width="1728" height="1180" alt="Two photos in Versus, each with its camera, lens, and exposure settings" loading="lazy">
+        <div>
+          <h2>Read how each shot was taken</h2>
+          <p>Press Command-I to see the camera, lens, shutter speed, aperture, and ISO over each photo. The zoom level is always there: at 100%, one image pixel fills one screen pixel.</p>
+        </div>
+      </section>
+
+      <section class="wrap star-section">
+        <div>
+          <h2>Star the best, and your other apps know</h2>
+          <p>Click the star under the best photo. Versus adds the mark without editing or recompressing the image.</p>
+          <dl>
+            <div><dt>Photos</dt><dd>The photo becomes a favorite.</dd></div>
+            <div><dt>Finder</dt><dd>The file gets the green tag.</dd></div>
+            <div><dt>Lightroom and other photo editors</dt><dd>The file gets 5 stars and the pick flag.</dd></div>
+          </dl>
+        </div>
+        <img class="window" src="assets/img/en-star.webp" width="1252" height="592" alt="The caption of a photo in Versus, with its star lit" loading="lazy">
+      </section>
+
+      <section class="wrap split-head private">
+        <h2>Your photos stay on your Mac</h2>
+        <p>No account, no data collected, no photo uploaded. Versus opens only the photos you choose. It asks for access to your library only the first time you star a photo from it, to make it a favorite.</p>
+      </section>
+
+      <section class="ink final">
+        <div class="wrap">
+          <div>
+            <h2>Buy it once, and it is yours</h2>
+            <p>$6.99, with no subscription and no in-app purchase. macOS 14 or later.</p>
+            <a class="badge" href="https://apps.apple.com/us/app/id6841582636?mt=12"><img src="assets/img/en-badge.svg" height="60" alt="Download on the Mac App Store" loading="lazy"></a>
+          </div>
+          <img class="icon" src="assets/img/icon.svg" width="360" height="360" alt="" loading="lazy">
+        </div>
+      </section>
     </main>
+
+    <footer class="ink">
+      <div class="wrap">
+        <nav>
+          <a href="support.html" hreflang="en">Support</a>
+          <a href="privacy.html" hreflang="en">Privacy policy</a>
+          <span></span>
+        </nav>
+        <p>© 2026 Stephane Alaimo. Apple, Mac, Finder, and Mac App Store are trademarks of Apple Inc. Lightroom is a trademark of Adobe.</p>
+      </div>
+    </footer>
   </body>
 </html>

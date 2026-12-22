@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8">
+    {{redirect}}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <link rel="canonical" href="{{url}}">
+    {{alternates}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Versus">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:image" content="{{site}}assets/img/{{lang}}-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#1a2145">
+    <link rel="icon" href="{{root}}assets/img/icon-128.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="{{root}}assets/img/icon-180.png">
+    <link rel="preload" href="{{root}}assets/fonts/BarlowSemiCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{root}}assets/style.css">
+    <script src="{{root}}assets/site.js" defer></script>
+  </head>
+  <body>
+    <header class="ink">
+      <div class="bar wrap">
+        <a class="brand" href="./"><img src="{{root}}assets/img/icon-128.webp" width="44" height="44" alt="">Versus</a>
+        <details class="languages">
+          <summary><span class="sr-only">{{choose_language}}: </span>{{language}}</summary>
+          <ul>
+            {{languages}}
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero ink">
+        <div class="intro wrap">
+          <h1>{{h1}}</h1>
+          <div>
+            <p class="lead">{{lead}}</p>
+            <p class="buy"><a class="badge" href="{{store_url}}"><img src="{{root}}assets/img/{{lang}}-badge.svg" height="52" alt="{{badge}}"></a> <span>{{offer}}</span></p>
+          </div>
+        </div>
+
+        <div class="demo" data-prompt="{{prompt}}" data-picked="{{picked}}" data-eyes="{{eyes}}" data-whole="{{whole}}">
+          <div class="stage" role="group" aria-label="{{demo}}" aria-describedby="hint">
+            <div class="pane"><div class="photo"><img src="{{root}}assets/img/fox-a-1400.webp" srcset="{{root}}assets/img/fox-a-1400.webp 1400w, {{root}}assets/img/fox-a-2800.webp 2800w" sizes="50vw" data-full="{{root}}assets/img/fox-a" width="1400" height="933" alt="{{alt_a}}" draggable="false" fetchpriority="high"></div></div>
+            <div class="pane"><div class="photo"><img src="{{root}}assets/img/fox-b-1400.webp" srcset="{{root}}assets/img/fox-b-1400.webp 1400w, {{root}}assets/img/fox-b-2800.webp 2800w" sizes="50vw" data-full="{{root}}assets/img/fox-b" width="1400" height="933" alt="{{alt_b}}" draggable="false" fetchpriority="high"></div></div>
+          </div>
+          <div class="captions">
+            <p><b>Fox_2042.jpg</b> <span>12:43:01</span> <button class="star" type="button" aria-pressed="false" aria-label="{{mark_a}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></p>
+            <p><b>Fox_2043.jpg</b> <span>12:43:13</span> <button class="star" type="button" aria-pressed="false" aria-label="{{mark_b}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button></p>
+          </div>
+          <div class="controls">
+            <p class="status" role="status">{{prompt}}</p>
+            <button class="jump" type="button">{{eyes}}</button>
+            <label>{{zoom}} <input type="range" min="0" max="100" value="0" step="1"></label>
+          </div>
+          <p class="hint"><span id="hint">{{hint}}</span> {{note}}</p>
+        </div>
+      </section>
+
+      <section class="wrap split-head">
+        <h2>{{six_h}}</h2>
+        <p>{{six_p}}</p>
+        <img class="window" src="{{root}}assets/img/{{lang}}-six-1300.webp" srcset="{{root}}assets/img/{{lang}}-six-1300.webp 1300w, {{root}}assets/img/{{lang}}-six-2600.webp 2600w" sizes="(min-width: 1340px) 1240px, 94vw" width="1300" height="702" alt="{{six_alt}}" loading="lazy">
+      </section>
+
+      <section class="bleed">
+        <img src="{{root}}assets/img/{{lang}}-info.webp" width="1728" height="1180" alt="{{info_alt}}" loading="lazy">
+        <div>
+          <h2>{{info_h}}</h2>
+          <p>{{info_p}}</p>
+        </div>
+      </section>
+
+      <section class="wrap star-section">
+        <div>
+          <h2>{{star_h}}</h2>
+          <p>{{star_p}}</p>
+          <dl>
+            <div><dt>{{star_1_app}}</dt><dd>{{star_1}}</dd></div>
+            <div><dt>{{star_2_app}}</dt><dd>{{star_2}}</dd></div>
+            <div><dt>{{star_3_app}}</dt><dd>{{star_3}}</dd></div>
+          </dl>
+        </div>
+        <img class="window" src="{{root}}assets/img/{{lang}}-star.webp" width="1252" height="592" alt="{{star_alt}}" loading="lazy">
+      </section>
+
+      <section class="wrap split-head private">
+        <h2>{{private_h}}</h2>
+        <p>{{private_p}}</p>
+      </section>
+
+      <section class="ink final">
+        <div class="wrap">
+          <div>
+            <h2>{{buy_h}}</h2>
+            <p>{{buy_p}}</p>
+            <a class="badge" href="{{store_url}}"><img src="{{root}}assets/img/{{lang}}-badge.svg" height="60" alt="{{badge}}" loading="lazy"></a>
+          </div>
+          <img class="icon" src="{{root}}assets/img/icon.svg" width="360" height="360" alt="" loading="lazy">
+        </div>
+      </section>
+    </main>
+
+    <footer class="ink">
+      <div class="wrap">
+        <nav>
+          <a href="{{root}}support.html" hreflang="en">{{support}}</a>
+          <a href="{{root}}privacy.html" hreflang="en">{{privacy}}</a>
+          <span>{{in_english}}</span>
+        </nav>
+        <p>© 2026 Stephane Alaimo. {{trademarks}}</p>
+      </div>
+    </footer>
+  </body>
+</html>
