@@ -16,13 +16,13 @@ SITE_URL = "https://silvergrainforge.github.io/versus-support/"
 APP_ID = "6841582636"
 DEFAULT = "en"
 
-# Opens the site in the visitor's language, only on the English page and only on arrival: whoever comes from
-# another page of the site, or once chose a language in the menu, gets the page they asked for.
+# A saved menu choice applies on every visit to the root. Without one, only use the browser's language
+# on arrival, so the English menu link still works when storage is unavailable.
 REDIRECT = """<script>
       (function () {
         var others = %s, base = new URL(".", location.href).href, chosen = null;
         try { chosen = localStorage.getItem("versus-language"); } catch (error) {}
-        if (chosen === "en" || document.referrer.indexOf(base) === 0) return;
+        if (chosen === "en" || (!chosen && document.referrer.indexOf(base) === 0)) return;
         var wanted = (chosen ? [chosen] : navigator.languages || []).map(function (tag) { return tag.slice(0, 2); });
         var first = wanted.filter(function (tag) { return tag === "en" || others.indexOf(tag) >= 0; })[0];
         if (first && first !== "en") location.replace(base + first + "/" + location.search + location.hash);

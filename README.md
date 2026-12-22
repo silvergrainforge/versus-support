@@ -18,5 +18,4 @@ To look at the site before publishing it, run `python3 -m http.server 8000 --dir
 
 ## Credits
 
-- The photos of the fox are by Jacob W. Frank, in the public domain, from Wikimedia Commons: [Fox_2042](https://commons.wikimedia.org/wiki/File:Red_fox_on_a_snowbank_%2855105645840%29.jpg) and [Fox_2043](https://commons.wikimedia.org/wiki/File:Red_fox_on_a_snowbank_%282%29_%2855105645805%29.jpg) in the demo, cropped to the same framing.
-- The typeface is [Barlow](https://github.com/jpt/barlow), under the SIL Open Font License in `site/assets/fonts/OFL.txt`.
+The photos of the fox are by Jacob W. Frank, in the public domain, from Wikimedia Commons: [Fox_2042](https://commons.wikimedia.org/wiki/File:Red_fox_on_a_snowbank_%2855105645840%29.jpg) and [Fox_2043](https://commons.wikimedia.org/wiki/File:Red_fox_on_a_snowbank_%282%29_%2855105645805%29.jpg) in the demo, cropped to the same framing.

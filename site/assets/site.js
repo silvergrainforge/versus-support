@@ -47,6 +47,8 @@ if (demo) {
 
   function draw() {
     const { width, height, paneWidth, paneHeight } = fittedSize();
+    // A page loaded in a hidden panel has no size yet: the observer below draws again once it has one.
+    if (!paneWidth || !paneHeight) return;
     view.zoom = clamp(view.zoom, 1, MAX_ZOOM);
     const halfX = paneWidth / 2 / (width * view.zoom);
     const halfY = paneHeight / 2 / (height * view.zoom);
@@ -121,12 +123,12 @@ if (demo) {
       await loaded.decode();
       return loaded;
     }));
-    detail.className = "detail";
+    // A new image rather than a new address: the size of the old one depends on its srcset, even once removed.
+    whole.alt = image.alt;
     detail.alt = "";
-    detail.draggable = false;
-    photo.append(detail);
-    image.removeAttribute("srcset");
-    image.src = whole.src;
+    detail.className = "detail";
+    whole.draggable = detail.draggable = false;
+    image.replaceWith(whole, detail);
   })).catch(() => {});
 
   // On arrival, the photos zoom in on the eyes, which tell the two apart, unless the visitor was quicker.
